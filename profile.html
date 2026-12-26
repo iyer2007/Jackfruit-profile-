@@ -134,38 +134,8 @@
     }
 
     .summary-text {
-      margin-bottom: 18px;
       color: var(--text-dark);
     }
-
-    .season-bar-row {
-      margin-bottom: 14px;
-    }
-
-    .season-bar-header {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .bar-bg {
-      width: 100%;
-      height: 14px;
-      background-color: #ecefe9;
-      border-radius: 8px;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      border-radius: 8px;
-    }
-
-    .bar-green { background-color: var(--green-main); width: 85%; }
-    .bar-gold { background-color: var(--golden-yellow); width: 55%; }
-    .bar-copper { background-color: var(--copper-red); width: 25%; }
 
     /* Summary Metric Cards */
     .metrics-grid {
@@ -274,7 +244,7 @@
       font-weight: 600;
     }
 
-    /* Tables */
+    /* Table */
     .table-wrapper {
       background: var(--card-bg);
       border-radius: 12px;
@@ -286,7 +256,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 900px;
+      min-width: 1060px;
     }
 
     thead {
@@ -338,7 +308,6 @@
       white-space: nowrap;
     }
 
-    /* Status & Evidence Badges */
     .status-badge {
       display: inline-block;
       padding: 4px 10px;
@@ -350,48 +319,22 @@
       white-space: nowrap;
     }
 
-    .status-confirmed,
-    .ev-baseline,
-    .cal-peak,
-    .cal-harvest {
+    .status-confirmed {
       background-color: var(--green-light);
       color: var(--green-dark);
       border: 1px solid #a5d6a7;
     }
 
-    .status-recorded,
-    .ev-regional,
-    .cal-offseason {
+    .status-recorded {
       background-color: var(--golden-light);
       color: #8a6200;
       border: 1px solid #ffe082;
     }
 
-    .status-estimated,
-    .ev-unconfirmed,
-    .ev-none,
-    .cal-outside,
-    .cal-none {
+    .status-estimated {
       background-color: var(--copper-light);
       color: var(--copper-red);
       border: 1px solid #f0b8a4;
-    }
-
-    .note-callout {
-      margin-top: 14px;
-      background-color: var(--golden-light);
-      border-left: 5px solid var(--golden-yellow);
-      border-top: 1px solid #f0d78c;
-      border-right: 1px solid #f0d78c;
-      border-bottom: 1px solid #f0d78c;
-      border-radius: 8px;
-      padding: 14px 16px;
-      font-size: 0.92rem;
-      color: var(--text-dark);
-    }
-
-    .note-callout strong {
-      color: var(--copper-red);
     }
 
     .empty-row td {
@@ -417,7 +360,7 @@
 </head>
 <body>
   <div class="container">
-    <!-- 1 & 2. Project Title and Introduction -->
+    <!-- Project Title and Introduction -->
     <header>
       <h1>Tubagere Fresh Jackfruit Supply and Season Profile</h1>
       <p>
@@ -429,71 +372,41 @@
       <span class="badge">Project Dashboard • Seasonal Supply Tracker</span>
     </header>
 
-    <!-- 3. KPI Counters -->
+    <!-- KPI Counters -->
     <h2 class="section-title">Key Performance Indicators</h2>
     <div class="kpi-grid">
       <div class="kpi-card green">
         <div class="kpi-label">Cultivars Documented</div>
-        <div class="kpi-value">10</div>
-        <div class="kpi-sub">Evidence-tracked Tubagere &amp; regional varieties</div>
+        <div class="kpi-value">9</div>
+        <div class="kpi-sub">Documented Tubagere &amp; regional varieties</div>
       </div>
 
       <div class="kpi-card copper">
         <div class="kpi-label">Availability Records</div>
-        <div class="kpi-value">48</div>
-        <div class="kpi-sub">Seasonal &amp; monthly supply logs</div>
+        <div class="kpi-value" id="kpiRecords">0</div>
+        <div class="kpi-sub">Actual recorded entries</div>
       </div>
 
       <div class="kpi-card gold">
         <div class="kpi-label">Recorded / Confirmed Entries</div>
-        <div class="kpi-value">41</div>
+        <div class="kpi-value" id="kpiConfirmed">0</div>
         <div class="kpi-sub">Verified harvest &amp; availability entries</div>
       </div>
     </div>
 
-    <!-- 4. Availability Summary Information -->
+    <!-- Availability Summary -->
     <h2 class="section-title">Availability Summary</h2>
     <div class="summary-box">
       <p class="summary-text">
-        Fresh jackfruit supply in Tubagere is strongly seasonal, peaking between
-        <strong>April and June</strong> when Chandra Halasu reaches full maturity.
-        Shoulder harvests occur in <strong>April and July</strong>, while literature-reported
-        off-season notes for Rudrakshi span <strong>September–December</strong> and require
-        local confirmation.
+        Fresh jackfruit supply in Tubagere is seasonal. Chandra Halasu has a documented harvest
+        window from April to July, with peak maturity during May and June. Rudrakshi has a
+        literature-reported off-season period from September to December, although its
+        applicability to the specific Tubagere selection requires local confirmation. Harvest
+        periods for several other documented cultivars have not yet been established.
       </p>
-
-      <div class="season-bar-row">
-        <div class="season-bar-header">
-          <span>Peak Season (May – Jun)</span>
-          <span>High Availability (85%)</span>
-        </div>
-        <div class="bar-bg">
-          <div class="bar-fill bar-green"></div>
-        </div>
-      </div>
-
-      <div class="season-bar-row">
-        <div class="season-bar-header">
-          <span>Shoulder Harvest (Apr &amp; Jul)</span>
-          <span>Moderate Availability (55%)</span>
-        </div>
-        <div class="bar-bg">
-          <div class="bar-fill bar-gold"></div>
-        </div>
-      </div>
-
-      <div class="season-bar-row">
-        <div class="season-bar-header">
-          <span>Off-Season / Unconfirmed Windows</span>
-          <span>Low / Limited Availability (25%)</span>
-        </div>
-        <div class="bar-bg">
-          <div class="bar-fill bar-copper"></div>
-        </div>
-      </div>
     </div>
 
-    <!-- 5. Summary Metric Cards -->
+    <!-- Summary Metric Cards -->
     <h2 class="section-title">Summary Metrics</h2>
     <div class="metrics-grid">
       <div class="metric-card bg-green">
@@ -504,8 +417,8 @@
 
       <div class="metric-card bg-gold">
         <span class="metric-title">Confirmation Rate</span>
-        <span class="metric-value">85.4%</span>
-        <span class="metric-note">41 of 48 records confirmed</span>
+        <span class="metric-value">N/A</span>
+        <span class="metric-note">No actual records entered yet</span>
       </div>
 
       <div class="metric-card bg-copper">
@@ -521,8 +434,8 @@
       </div>
     </div>
 
-    <!-- B. Availability Register -->
-    <h2 class="section-title">B. Availability Register</h2>
+    <!-- Availability Register -->
+    <h2 class="section-title">Availability Register</h2>
 
     <!-- Multi-Filter Controls -->
     <div class="filter-panel">
@@ -536,6 +449,15 @@
           <label for="filterVariety">Variety</label>
           <select id="filterVariety">
             <option value="">All Varieties</option>
+            <option value="Chandra Halasu">Chandra Halasu</option>
+            <option value="Rudrakshi">Rudrakshi</option>
+            <option value="Ekadashi Halasu">Ekadashi Halasu</option>
+            <option value="Shivaratri Halasu">Shivaratri Halasu</option>
+            <option value="Bangara Halasu">Bangara Halasu</option>
+            <option value="Nelugudige Red">Nelugudige Red</option>
+            <option value="Kachahalli Table Type 17">Kachahalli Table Type 17</option>
+            <option value="Kempu Halasu">Kempu Halasu</option>
+            <option value="Haladi Halasu">Haladi Halasu</option>
           </select>
         </div>
 
@@ -581,204 +503,18 @@
         <thead>
           <tr>
             <th>Record ID</th>
-            <th>Grower Code</th>
             <th>Source / Grower</th>
             <th>Village / Area</th>
             <th>Variety</th>
-            <th>Harvest Window</th>
+            <th>Expected Harvest Window</th>
             <th>Quantity</th>
-            <th>Unit</th>
-            <th>Status</th>
+            <th>Standardized Unit</th>
+            <th>Reliability Status</th>
             <th>Verification Date</th>
-          </tr>
-        </thead>
-        <tbody id="registerBody"></tbody>
-      </table>
-    </div>
-
-    <!-- C. Monthly Seasonal Calendar -->
-    <h2 class="section-title">C. Monthly Seasonal Calendar</h2>
-    <div class="table-wrapper">
-      <table>
-        <thead>
-          <tr>
-            <th>Month</th>
-            <th>Chandra Halasu</th>
-            <th>Rudrakshi</th>
-            <th>Other Cultivars</th>
-            <th>Seasonal Notes</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>January</strong></td>
-            <td><span class="status-badge cal-outside">Outside documented harvest</span></td>
-            <td><span class="status-badge cal-none">Not established</span></td>
-            <td><span class="status-badge cal-none">Not established</span></td>
-            <td>Regional early-year availability reported for Shivaratri; exact months unknown.</td>
-          </tr>
-          <tr>
-            <td><strong>February</strong></td>
-            <td><span class="status-badge cal-outside">Outside documented harvest</span></td>
-            <td><span class="status-badge cal-none">Not established</span></td>
-            <td><span class="status-badge cal-none">Not established</span></td>
-            <td>No exact cultivar-specific harvest window established.</td>
-          </tr>
-          <tr>
-            <td><strong>March</strong></td>
-            <td><span class="status-badge cal-outside">Outside documented harvest</span></td>
-            <td><span class="status-badge cal-none">Not established</span></td>
-            <td><span class="status-badge cal-none">Not established</span></td>
-            <td>No exact cultivar-specific harvest window established.</td>
-          </tr>
-          <tr>
-            <td><strong>April</strong></td>
-            <td><span class="status-badge cal-harvest">Harvest</span></td>
-            <td><span class="status-badge cal-none">Not established</span></td>
-            <td><span class="status-badge cal-none">Not established</span></td>
-            <td>Chandra Halasu harvest begins.</td>
-          </tr>
-          <tr>
-            <td><strong>May</strong></td>
-            <td><span class="status-badge cal-peak">Peak harvest</span></td>
-            <td><span class="status-badge cal-none">Not established</span></td>
-            <td><span class="status-badge cal-none">Not established</span></td>
-            <td>Chandra Halasu peak season.</td>
-          </tr>
-          <tr>
-            <td><strong>June</strong></td>
-            <td><span class="status-badge cal-peak">Peak harvest</span></td>
-            <td><span class="status-badge cal-none">Not established</span></td>
-            <td><span class="status-badge cal-none">Not established</span></td>
-            <td>Chandra Halasu peak season.</td>
-          </tr>
-          <tr>
-            <td><strong>July</strong></td>
-            <td><span class="status-badge cal-harvest">Harvest</span></td>
-            <td><span class="status-badge cal-none">Not established</span></td>
-            <td><span class="status-badge cal-none">Not established</span></td>
-            <td>Chandra Halasu harvest ends.</td>
-          </tr>
-          <tr>
-            <td><strong>August</strong></td>
-            <td><span class="status-badge cal-outside">Outside documented harvest</span></td>
-            <td><span class="status-badge cal-none">Not established</span></td>
-            <td><span class="status-badge cal-none">Not established</span></td>
-            <td>No exact cultivar-specific harvest window established.</td>
-          </tr>
-          <tr>
-            <td><strong>September</strong></td>
-            <td><span class="status-badge cal-outside">Outside documented harvest</span></td>
-            <td><span class="status-badge cal-offseason">Literature-reported off-season</span></td>
-            <td><span class="status-badge cal-none">Not established</span></td>
-            <td>Rudrakshi off-season period reported in literature.</td>
-          </tr>
-          <tr>
-            <td><strong>October</strong></td>
-            <td><span class="status-badge cal-outside">Outside documented harvest</span></td>
-            <td><span class="status-badge cal-offseason">Literature-reported off-season</span></td>
-            <td><span class="status-badge cal-none">Not established</span></td>
-            <td>Rudrakshi off-season period reported in literature.</td>
-          </tr>
-          <tr>
-            <td><strong>November</strong></td>
-            <td><span class="status-badge cal-outside">Outside documented harvest</span></td>
-            <td><span class="status-badge cal-offseason">Literature-reported off-season</span></td>
-            <td><span class="status-badge cal-none">Not established</span></td>
-            <td>Rudrakshi off-season period reported in literature; Ekadashi late-year availability reported.</td>
-          </tr>
-          <tr>
-            <td><strong>December</strong></td>
-            <td><span class="status-badge cal-outside">Outside documented harvest</span></td>
-            <td><span class="status-badge cal-offseason">Literature-reported off-season</span></td>
-            <td><span class="status-badge cal-none">Not established</span></td>
-            <td>Rudrakshi off-season period reported in literature; Ekadashi late-year availability reported.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="note-callout">
-      <strong>NOTE:</strong> Seasonal information is based on available literature and regional reports.
-      Exact cultivar-specific harvest periods are not established for every variety. Broad descriptions
-      such as early-year and late-year availability have not been converted into exact months.
-      Rudrakshi's reported off-season period requires local confirmation.
-    </div>
-
-    <!-- D. Cultivar Seasonal Evidence -->
-    <h2 class="section-title">D. Cultivar Seasonal Evidence</h2>
-    <div class="table-wrapper">
-      <table>
-        <thead>
-          <tr>
-            <th>Cultivar</th>
-            <th>Seasonal Evidence</th>
-            <th>Evidence Status</th>
             <th>Remarks</th>
           </tr>
         </thead>
-        <tbody>
-          <tr>
-            <td><strong>Chandra Halasu</strong></td>
-            <td>April–July; peak May–June</td>
-            <td><span class="status-badge ev-baseline">Documented in project baseline</span></td>
-            <td>GI Thubagere Jackfruit</td>
-          </tr>
-          <tr>
-            <td><strong>Rudrakshi</strong></td>
-            <td>September–December off-season crop reported in literature</td>
-            <td><span class="status-badge ev-unconfirmed">Literature-reported; local applicability unconfirmed</span></td>
-            <td>Confirm applicability to the local Tubagere selection</td>
-          </tr>
-          <tr>
-            <td><strong>Ekadashi Halasu</strong></td>
-            <td>Late-year availability reported</td>
-            <td><span class="status-badge ev-regional">Regional report; exact months unavailable</span></td>
-            <td>Do not assign exact months without further evidence</td>
-          </tr>
-          <tr>
-            <td><strong>Shivaratri Halasu</strong></td>
-            <td>Early-year availability reported</td>
-            <td><span class="status-badge ev-regional">Regional report; exact months unavailable</span></td>
-            <td>Do not assign exact months without further evidence</td>
-          </tr>
-          <tr>
-            <td><strong>Bangara Halasu</strong></td>
-            <td>No specific seasonal timing established</td>
-            <td><span class="status-badge ev-none">Not established</span></td>
-            <td>No cultivar-specific harvest window found</td>
-          </tr>
-          <tr>
-            <td><strong>Nelugudige Red</strong></td>
-            <td>No specific seasonal timing established</td>
-            <td><span class="status-badge ev-none">Not established</span></td>
-            <td>No cultivar-specific harvest window found</td>
-          </tr>
-          <tr>
-            <td><strong>Kachahalli Table Type 17</strong></td>
-            <td>No specific seasonal timing established</td>
-            <td><span class="status-badge ev-none">Not established</span></td>
-            <td>No cultivar-specific harvest window found</td>
-          </tr>
-          <tr>
-            <td><strong>Kempu Halasu</strong></td>
-            <td>No specific seasonal timing established</td>
-            <td><span class="status-badge ev-none">Not established</span></td>
-            <td>No cultivar-specific harvest window found</td>
-          </tr>
-          <tr>
-            <td><strong>Haladi Halasu</strong></td>
-            <td>No specific seasonal timing established</td>
-            <td><span class="status-badge ev-none">Not established</span></td>
-            <td>No cultivar-specific harvest window found</td>
-          </tr>
-          <tr>
-            <td><strong>Kobbari Halasu</strong></td>
-            <td>No specific seasonal timing established</td>
-            <td><span class="status-badge ev-none">Not established</span></td>
-            <td>No cultivar-specific harvest window found</td>
-          </tr>
-        </tbody>
+        <tbody id="registerBody"></tbody>
       </table>
     </div>
 
@@ -788,87 +524,12 @@
   </div>
 
   <script>
-    const records = [
-      {
-        recordId: "REC-001",
-        growerCode: "GRW-01",
-        sourceGrower: "Sample Grower 1",
-        village: "Tubagere",
-        variety: "Chandra Halasu",
-        harvestWindow: "April – July (Peak May–Jun)",
-        months: ["April", "May", "June", "July"],
-        quantity: 250,
-        unit: "Fruits",
-        status: "Confirmed",
-        verificationDate: "2026-04-12"
-      },
-      {
-        recordId: "REC-002",
-        growerCode: "GRW-02",
-        sourceGrower: "Sample Grower 2",
-        village: "Tubagere East",
-        variety: "Rudrakshi",
-        harvestWindow: "Sep – Dec (Off-season report)",
-        months: ["September", "October", "November", "December"],
-        quantity: 1200,
-        unit: "kg",
-        status: "Estimated",
-        verificationDate: "2026-09-28"
-      },
-      {
-        recordId: "REC-003",
-        growerCode: "GRW-03",
-        sourceGrower: "Sample Grower 3",
-        village: "Tubagere West",
-        variety: "Ekadashi Halasu",
-        harvestWindow: "Late-year (exact months TBD)",
-        months: ["November", "December"],
-        quantity: 18,
-        unit: "Quintals",
-        status: "Recorded",
-        verificationDate: "2026-11-05"
-      },
-      {
-        recordId: "REC-004",
-        growerCode: "GRW-04",
-        sourceGrower: "Sample Grower 4",
-        village: "Tubagere North",
-        variety: "Shivaratri Halasu",
-        harvestWindow: "Early-year (exact months TBD)",
-        months: ["January"],
-        quantity: 2.5,
-        unit: "Tonnes",
-        status: "Recorded",
-        verificationDate: "2026-01-20"
-      },
-      {
-        recordId: "REC-005",
-        growerCode: "GRW-05",
-        sourceGrower: "Sample Grower 5",
-        village: "Tubagere South",
-        variety: "Bangara Halasu",
-        harvestWindow: "Not established",
-        months: [],
-        quantity: 180,
-        unit: "Fruits",
-        status: "Estimated",
-        verificationDate: "2026-06-10"
-      },
-      {
-        recordId: "REC-006",
-        growerCode: "GRW-06",
-        sourceGrower: "Sample Grower 6",
-        village: "Tubagere",
-        variety: "Chandra Halasu",
-        harvestWindow: "May – June (Peak)",
-        months: ["May", "June"],
-        quantity: 950,
-        unit: "kg",
-        status: "Confirmed",
-        verificationDate: "2026-05-18"
-      }
-    ];
+    // Keep empty for 0 actual records. When you add rows later, each object should have:
+    // recordId, sourceGrower, village, variety, harvestWindow, months, quantity, unit, status, verificationDate, remarks
+    const records = [];
 
+    const kpiRecords = document.getElementById("kpiRecords");
+    const kpiConfirmed = document.getElementById("kpiConfirmed");
     const filterGrower = document.getElementById("filterGrower");
     const filterVariety = document.getElementById("filterVariety");
     const filterMonth = document.getElementById("filterMonth");
@@ -877,13 +538,13 @@
     const registerBody = document.getElementById("registerBody");
     const resultsCount = document.getElementById("resultsCount");
 
-    const uniqueVarieties = [...new Set(records.map(r => r.variety))].sort();
-    uniqueVarieties.forEach(variety => {
-      const opt = document.createElement("option");
-      opt.value = variety;
-      opt.textContent = variety;
-      filterVariety.appendChild(opt);
-    });
+    function updateKpis() {
+      kpiRecords.textContent = records.length;
+      const confirmedCount = records.filter(
+        r => r.status === "Confirmed" || r.status === "Recorded"
+      ).length;
+      kpiConfirmed.textContent = confirmedCount;
+    }
 
     function getStatusClass(status) {
       if (status === "Confirmed") return "status-confirmed";
@@ -900,12 +561,11 @@
       const filtered = records.filter(row => {
         const matchesGrower =
           !growerQuery ||
-          row.sourceGrower.toLowerCase().includes(growerQuery) ||
-          row.village.toLowerCase().includes(growerQuery) ||
-          row.growerCode.toLowerCase().includes(growerQuery);
+          (row.sourceGrower && row.sourceGrower.toLowerCase().includes(growerQuery)) ||
+          (row.village && row.village.toLowerCase().includes(growerQuery));
 
         const matchesVariety = !varietyVal || row.variety === varietyVal;
-        const matchesMonth = !monthVal || row.months.includes(monthVal);
+        const matchesMonth = !monthVal || (Array.isArray(row.months) && row.months.includes(monthVal));
         const matchesStatus = !statusVal || row.status === statusVal;
 
         return matchesGrower && matchesVariety && matchesMonth && matchesStatus;
@@ -916,7 +576,7 @@
       if (filtered.length === 0) {
         registerBody.innerHTML = `
           <tr class="empty-row">
-            <td colspan="10">No records match the selected filters.</td>
+            <td colspan="10">No availability records entered yet.</td>
           </tr>
         `;
         return;
@@ -927,7 +587,6 @@
           row => `
           <tr>
             <td><span class="id-pill">${row.recordId}</span></td>
-            <td>${row.growerCode}</td>
             <td>${row.sourceGrower}</td>
             <td>${row.village}</td>
             <td><span class="variety-tag">${row.variety}</span></td>
@@ -936,6 +595,7 @@
             <td>${row.unit}</td>
             <td><span class="status-badge ${getStatusClass(row.status)}">${row.status}</span></td>
             <td>${row.verificationDate}</td>
+            <td>${row.remarks || ""}</td>
           </tr>
         `
         )
@@ -955,8 +615,8 @@
       renderTable();
     });
 
+    updateKpis();
     renderTable();
   </script>
 </body>
 </html>
-```[cite: 1, 2, 3, 4, 5]
