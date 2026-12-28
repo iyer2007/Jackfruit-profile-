@@ -1,0 +1,547 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tubagere Jackfruit | Seasonal Calendar & Cultivar Directory</title>
+
+<style>
+:root {
+    --green: #245c3a;
+    --light-green: #eaf4ec;
+    --cream: #f7f8f4;
+    --dark: #24352a;
+    --muted: #718078;
+    --border: #dce5dc;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+header {
+    background: var(--green);
+    color: white;
+    padding: 30px 7%;
+}
+
+header h1 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+header p {
+    opacity: 0.85;
+}
+
+nav {
+    background: white;
+    padding: 14px 7%;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--green);
+    font-weight: bold;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 35px 5%;
+}
+
+.section {
+    margin-bottom: 55px;
+}
+
+.section h2 {
+    color: var(--green);
+    margin-bottom: 8px;
+    font-size: 25px;
+}
+
+.subtitle {
+    color: var(--muted);
+    margin-bottom: 22px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+.month-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 17px;
+    min-height: 125px;
+}
+
+.month-card h3 {
+    color: var(--green);
+    margin-bottom: 8px;
+}
+
+.season-tag {
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.peak {
+    background: #d9f0dc;
+    color: #246b35;
+}
+
+.available {
+    background: #e6f0fc;
+    color: #315d91;
+}
+
+.offseason {
+    background: #f5e9d9;
+    color: #93642d;
+}
+
+.unknown {
+    background: #eeeeee;
+    color: #666;
+}
+
+.legend {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.directory-controls {
+    display: flex;
+    gap: 12px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+input, select {
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    background: white;
+}
+
+input {
+    flex: 1;
+    min-width: 200px;
+}
+
+select {
+    min-width: 180px;
+}
+
+.cultivar-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.cultivar-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    transition: transform 0.2s;
+}
+
+.cultivar-card:hover {
+    transform: translateY(-4px);
+}
+
+.cultivar-card h3 {
+    color: var(--green);
+    margin-bottom: 10px;
+}
+
+.cultivar-card p {
+    margin: 7px 0;
+    font-size: 14px;
+}
+
+.detail-label {
+    font-weight: bold;
+}
+
+footer {
+    background: var(--green);
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 40px;
+}
+
+.empty-message {
+    display: none;
+    color: var(--muted);
+    padding: 20px;
+}
+
+@media(max-width: 850px) {
+    .calendar-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .cultivar-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 550px) {
+    .calendar-grid,
+    .cultivar-grid {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Tubagere Fresh Jackfruit</h1>
+    <p>Seasonal Calendar & Cultivar Directory</p>
+</header>
+
+<nav>
+    <a href="#calendar">Seasonal Calendar</a>
+    <a href="#directory">Cultivar Directory</a>
+</nav>
+
+<main class="container">
+
+<section class="section" id="calendar">
+
+    <h2>Seasonal Calendar</h2>
+    <p class="subtitle">
+        Month-wise overview of reported jackfruit availability
+        and seasonal information.
+    </p>
+
+    <div class="legend">
+        <span class="season-tag peak">Peak season</span>
+        <span class="season-tag available">Reported season</span>
+        <span class="season-tag offseason">Off-season</span>
+        <span class="season-tag unknown">Not established</span>
+    </div>
+
+    <div class="calendar-grid" id="calendarGrid"></div>
+
+</section>
+
+<section class="section" id="directory">
+
+    <h2>Cultivar Directory</h2>
+    <p class="subtitle">
+        Explore jackfruit cultivars and their documented
+        characteristics.
+    </p>
+
+    <div class="directory-controls">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search cultivars..."
+            oninput="filterCultivars()"
+        >
+
+        <select id="categoryFilter" onchange="filterCultivars()">
+            <option value="all">All cultivars</option>
+            <option value="documented">Documented information</option>
+            <option value="verify">Needs verification</option>
+        </select>
+
+    </div>
+
+    <div class="cultivar-grid" id="cultivarGrid"></div>
+
+    <p class="empty-message" id="emptyMessage">
+        No cultivars found.
+    </p>
+
+</section>
+
+</main>
+
+<footer>
+    <p>Tubagere Jackfruit Supply and Season Profile</p>
+    <p>Community Project | 2026–2027</p>
+</footer>
+
+<script>
+
+// CULTIVAR DIRECTORY DATA
+// Add or edit cultivar details in this array.
+
+const cultivars = [
+
+    {
+        name: "Chandra Halasu",
+        category: "documented",
+        shape: "Ellipsoid or elongated",
+        weight: "20–25 kg (reported)",
+        harvest: "April – July",
+        peak: "May – June",
+        characteristics: "Reported large fruit size.",
+        status: "Literature-reported information"
+    },
+
+    {
+        name: "Ekadashi Halasu",
+        category: "verify",
+        shape: "Not established",
+        weight: "Not established",
+        harvest: "Not established",
+        peak: "Not established",
+        characteristics: "Further local documentation required.",
+        status: "Needs verification"
+    },
+
+    {
+        name: "Rudrakshi",
+        category: "documented",
+        shape: "Not established",
+        weight: "Not established",
+        harvest: "Not established",
+        peak: "Not established",
+        characteristics: "September–December is reported as an off-season period in the available reference.",
+        status: "Seasonal reference only"
+    },
+
+    {
+        name: "Haladi Halasu",
+        category: "verify",
+        shape: "Not established",
+        weight: "Not established",
+        harvest: "Not established",
+        peak: "Not established",
+        characteristics: "Further local documentation required.",
+        status: "Needs verification"
+    },
+
+    {
+        name: "Kachahalli Table Type 17",
+        category: "verify",
+        shape: "Not established",
+        weight: "Not established",
+        harvest: "Not established",
+        peak: "Not established",
+        characteristics: "Further local documentation required.",
+        status: "Needs verification"
+    }
+
+];
+
+
+// SEASONAL CALENDAR DATA
+
+const months = [
+    "January", "February", "March",
+    "April", "May", "June",
+    "July", "August", "September",
+    "October", "November", "December"
+];
+
+const seasonalData = {
+    "January": [],
+    "February": [],
+    "March": [],
+    "April": ["Chandra Halasu"],
+    "May": ["Chandra Halasu"],
+    "June": ["Chandra Halasu"],
+    "July": ["Chandra Halasu"],
+    "August": [],
+    "September": [],
+    "October": [],
+    "November": [],
+    "December": []
+};
+
+
+// DISPLAY SEASONAL CALENDAR
+
+function displayCalendar() {
+
+    const calendarGrid = document.getElementById("calendarGrid");
+
+    calendarGrid.innerHTML = "";
+
+    months.forEach(month => {
+
+        let varieties = seasonalData[month];
+        let status = "Not established";
+        let tagClass = "unknown";
+        let description = "Verified availability data not available.";
+
+        if (varieties.length > 0) {
+
+            status = "Reported season";
+            tagClass = "available";
+
+            description = varieties.join(", ");
+
+            if (month === "May" || month === "June") {
+                status = "Peak season";
+                tagClass = "peak";
+            }
+        }
+
+        if (["September", "October", "November", "December"].includes(month)) {
+            description = "Rudrakshi: reported off-season period.";
+            status = "Off-season reference";
+            tagClass = "offseason";
+        }
+
+        const card = document.createElement("div");
+
+        card.className = "month-card";
+
+        card.innerHTML = `
+            <h3>${month}</h3>
+            <span class="season-tag ${tagClass}">
+                ${status}
+            </span>
+            <p>${description}</p>
+        `;
+
+        calendarGrid.appendChild(card);
+
+    });
+
+}
+
+
+// DISPLAY CULTIVAR DIRECTORY
+
+function displayCultivars(data) {
+
+    const grid = document.getElementById("cultivarGrid");
+    const empty = document.getElementById("emptyMessage");
+
+    grid.innerHTML = "";
+
+    if (data.length === 0) {
+        empty.style.display = "block";
+        return;
+    }
+
+    empty.style.display = "none";
+
+    data.forEach(cultivar => {
+
+        const card = document.createElement("div");
+
+        card.className = "cultivar-card";
+
+        card.innerHTML = `
+            <h3>${cultivar.name}</h3>
+
+            <p>
+                <span class="detail-label">Fruit shape:</span>
+                ${cultivar.shape}
+            </p>
+
+            <p>
+                <span class="detail-label">Fruit weight:</span>
+                ${cultivar.weight}
+            </p>
+
+            <p>
+                <span class="detail-label">Harvest period:</span>
+                ${cultivar.harvest}
+            </p>
+
+            <p>
+                <span class="detail-label">Peak period:</span>
+                ${cultivar.peak}
+            </p>
+
+            <p>
+                <span class="detail-label">Characteristics:</span>
+                ${cultivar.characteristics}
+            </p>
+
+            <p>
+                <span class="detail-label">Information status:</span>
+                ${cultivar.status}
+            </p>
+        `;
+
+        grid.appendChild(card);
+
+    });
+
+}
+
+
+// SEARCH AND FILTER
+
+function filterCultivars() {
+
+    const search = document
+        .getElementById("searchInput")
+        .value.toLowerCase();
+
+    const category = document
+        .getElementById("categoryFilter")
+        .value;
+
+    const filtered = cultivars.filter(cultivar => {
+
+        const matchesSearch =
+            cultivar.name.toLowerCase().includes(search);
+
+        const matchesCategory =
+            category === "all" || cultivar.category === category;
+
+        return matchesSearch && matchesCategory;
+
+    });
+
+    displayCultivars(filtered);
+
+}
+
+
+// INITIALISE PAGE
+
+displayCalendar();
+displayCultivars(cultivars);
+
+</script>
+
+</body>
+</html>
